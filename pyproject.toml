@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "harmonic-codec-research"
+version = "0.1.0"
+description = "Research framework for harmonic-aware neural audio codec discriminators"
+requires-python = ">=3.10"
+dependencies = ["numpy", "torch", "torchaudio", "PyYAML", "nnAudio"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+pilot = ["soxr", "librosa==0.11.0", "huggingface_hub==0.36.0", "soundfile==0.13.1", "tqdm", "tensorboard", "matplotlib", "pystoi", "scipy", "pillow"]
+evaluation = ["tensorboard==2.22.0", "matplotlib==3.11.2", "pystoi==0.4.1", "scipy", "pillow"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

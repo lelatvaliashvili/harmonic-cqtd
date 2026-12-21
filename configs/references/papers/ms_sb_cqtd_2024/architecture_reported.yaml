@@ -1,0 +1,50 @@
+record_type: paper_reference
+executable: false
+paper: Multi-Scale Sub-Band Constant-Q Transform Discriminator for High-Fidelity Vocoder
+paper_version: arXiv:2311.14957v1
+section: 3.1 Experimental setup - Implementation Details
+
+cqt:
+  implementation: nnAudio_CQT2010v2
+  fmin_hz: 32.7
+  bins_per_octave: [24, 36, 48]
+  number_of_sub_discriminators: 3
+  global_hop_length: 256
+  input_sample_rate_multiplier: 2
+  reason_for_upsampling: avoid_top_octave_fmax_reaching_nyquist
+  n_octaves: null
+  output_components: [real, imaginary]
+
+sub_band_processing:
+  split_unit: octave
+  independent_conv_per_octave: true
+  kernel_size: [3, 9]
+  concatenation_axis: frequency
+
+sub_discriminator_reported:
+  first_conv:
+    kernel_size: [3, 8]
+    channels: 32
+  dilated_convs:
+    count: 3
+    dilation_time: [1, 2, 4]
+    stride_frequency: 2
+    kernel_size: null
+    channels: null
+  final_conv:
+    kernel_size: [3, 3]
+    stride: [1, 1]
+
+paper_code_discrepancies:
+  - field: shared_nonfinal_kernel_size
+    paper: [3, 8]
+    released_amphion_code: [3, 9]
+    resolution: unresolved_record_both
+  - field: filters
+    paper: 32
+    current_project_baseline: 128
+    resolution: current_project_is_an_adaptation_not_paper_exact
+  - field: hop_lengths
+    paper: [256]
+    current_project_baseline: [512, 256, 256]
+    resolution: current_project_is_an_adaptation_not_paper_exact

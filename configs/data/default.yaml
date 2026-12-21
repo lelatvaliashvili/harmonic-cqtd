@@ -1,0 +1,8 @@
+name: default_audio
+sampling_rate: 24000
+segment_samples: 65536
+channels: 1
+train_manifest: null
+validation_manifest: null
+num_workers: 4
+

@@ -1,0 +1,5 @@
+id,domain,source_group,split,path
+libritts,speech,libritts_demo,pilot,external/BigVGAN/demo/examples/libritts_24k.wav
+hifitts,speech,hifitts_demo,pilot,external/BigVGAN/demo/examples/hifitts_44k.wav
+megalovania,music,megalovania_demo,pilot,external/BigVGAN/demo/examples/megalovania_24k.wav
+musdbhq,music,musdbhq_demo,pilot,external/BigVGAN/demo/examples/musdbhq_44k.wav

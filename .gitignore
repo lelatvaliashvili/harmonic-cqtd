@@ -221,3 +221,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local research data and outputs
+/data/
+checkpoints/
+artifacts/
+runs/
+*.wav
+*.pt
+*.pth
+
+/external/BigVGAN/
+
+# Local notebooks and documentation
+/notebooks/archive/
+/notebooks/background/
+/docs/
