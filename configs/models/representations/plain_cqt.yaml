@@ -1,0 +1,7 @@
+name: plain_cqt
+type: cqt
+output: complex
+fmin_hz: 32.7
+pad_mode: constant
+upsample_factor: 2
+

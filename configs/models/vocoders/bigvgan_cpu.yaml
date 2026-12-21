@@ -1,0 +1,6 @@
+name: bigvgan_v2
+upstream_config: bigvgan_v2_24khz_100band_256x.json
+generator_overrides:
+  upsample_initial_channel: 64
+  resblock_kernel_sizes: [3]
+  resblock_dilation_sizes: [[1, 3, 5]]

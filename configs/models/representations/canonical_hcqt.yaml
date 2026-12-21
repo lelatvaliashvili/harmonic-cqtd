@@ -1,0 +1,16 @@
+name: canonical_hcqt
+type: multi_cqt
+implementation: harmonic_codec.representations.canonical_hcqt.CanonicalHCQT
+ratios: [0.5, 1, 2, 3, 4, 5]
+sample_rate: 24000
+fmin: 32.7
+bins_per_octave: 60
+n_octaves: 6
+hop_length: 256
+output: magnitude_channels
+tensor_layout: B_H_F_T
+status: implemented
+reference: Bittner et al., Deep Salience Representations for F0 Estimation in Polyphonic Music, ISMIR 2017
+notes: >-
+  The paper reports an approximately 11 ms hop. At 24 kHz, hop_length 256 is
+  10.67 ms. For Conv2d discriminator input, transpose to B_H_T_F.

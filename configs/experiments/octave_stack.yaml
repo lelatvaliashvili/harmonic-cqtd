@@ -1,0 +1,8 @@
+name: octave_stack_ablation
+data: ../data/default.yaml
+codec: ../models/neural_codecs/encodec_like.yaml
+representation: ../models/representations/octave_stack.yaml
+discriminator: ../models/discriminators/harmonic_cqtd.yaml
+training: ../training/default.yaml
+hypothesis: Test whether explicit power-of-two octave alignment improves artifact sensitivity.
+

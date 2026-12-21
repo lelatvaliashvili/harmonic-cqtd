@@ -1,0 +1,26 @@
+record_type: paper_reference
+executable: false
+paper_version: arXiv:2311.14957v1
+section: 2.4 Integration with GAN-based Vocoder
+
+generator_loss_reported:
+  adversarial_weight: 1
+  feature_matching_weight: 2
+  mel_reconstruction_weight: 45
+
+discriminator_loss_reported:
+  adversarial_weight: 1
+
+integration_conditions_reported:
+  - baseline_vocoder_discriminators
+  - baseline_plus_ms_stft
+  - baseline_plus_ms_sb_cqt
+  - baseline_plus_ms_stft_and_ms_sb_cqt
+
+not_fully_specified_in_paper_excerpt:
+  adversarial_loss_variant: null
+  optimizer: null
+  learning_rate: null
+  batch_size: null
+  segment_length: null
+  number_of_steps: null

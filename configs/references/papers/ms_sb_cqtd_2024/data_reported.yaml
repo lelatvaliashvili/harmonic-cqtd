@@ -1,0 +1,43 @@
+record_type: paper_reference
+executable: false
+paper_version: arXiv:2311.14957v1
+section: 3.1 Experimental setup - Dataset
+
+singing_voice:
+  training_and_seen_pool:
+    datasets: [M4Singer, PJS, internal_dataset]
+    reported_training_duration_hours: 39
+  seen_evaluation:
+    utterances: 352
+    sampling: random_across_reported_pool
+    exact_file_ids: null
+    random_seed: null
+  unseen_evaluation:
+    datasets: [Opencpop, PopCS, OpenSinger, CSD]
+    utterances: 445
+    exact_file_ids: null
+
+speech:
+  training_and_seen_pool:
+    datasets: [LibriTTS_train_clean_100, LJSpeech]
+    reported_training_duration_hours: 75
+  seen_evaluation:
+    utterances: 2316
+    sampling: random_across_reported_pool
+    exact_file_ids: null
+    random_seed: null
+  unseen_evaluation:
+    datasets: [VCTK]
+    utterances: 3054
+    exact_file_ids: null
+
+reproducibility_limits:
+  internal_dataset_public: false
+  exact_split_available: false
+  exact_reproduction_possible_from_paper: false
+  missing_information:
+    - exact_utterance_identifiers
+    - random_split_seed
+    - allocation_of_samples_per_dataset
+    - whether_sampling_was_stratified_by_identity
+    - complete_preprocessing_and_filtering_protocol

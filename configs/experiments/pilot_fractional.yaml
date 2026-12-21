@@ -1,0 +1,7 @@
+name: pilot_fractional
+profile: smoke
+data: ../data/mixed_24k.yaml
+codec: ../models/vocoders/bigvgan_cpu.yaml
+representation: ../models/representations/harmonic_stack.yaml
+discriminator: ../models/discriminators/pilot.yaml
+training: ../training/pilot.yaml

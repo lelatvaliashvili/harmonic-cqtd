@@ -1,0 +1,7 @@
+name: pilot_baseline
+profile: smoke
+data: ../data/mixed_24k.yaml
+codec: ../models/vocoders/bigvgan_cpu.yaml
+representation: ../models/representations/plain_cqt.yaml
+discriminator: ../models/discriminators/pilot.yaml
+training: ../training/pilot.yaml

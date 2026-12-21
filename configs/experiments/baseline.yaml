@@ -1,0 +1,8 @@
+name: baseline_ms_sb_cqtd
+data: ../data/default.yaml
+codec: ../models/neural_codecs/encodec_like.yaml
+representation: ../models/representations/plain_cqt.yaml
+discriminator: ../models/discriminators/ms_sb_cqtd.yaml
+training: ../training/default.yaml
+hypothesis: Reproduce the unchanged CQT discriminator baseline.
+

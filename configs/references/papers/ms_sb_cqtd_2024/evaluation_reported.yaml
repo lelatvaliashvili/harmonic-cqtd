@@ -1,0 +1,34 @@
+record_type: paper_reference
+executable: false
+paper_version: arXiv:2311.14957v1
+section: 3.1 Experimental setup - Evaluation Metrics
+
+objective_metrics:
+  spectrogram_reconstruction:
+    - name: PESQ
+      direction: higher_is_better
+    - name: MCD
+      direction: lower_is_better
+  pitch_stability:
+    - name: F0RMSE
+      direction: lower_is_better
+    - name: FPC
+      expanded_name: F0_Pearson_correlation_coefficient
+      direction: higher_is_better
+
+subjective_evaluation:
+  participant_count: 20
+  participant_description: experienced_in_audio_generation
+  methods: [MOS, preference_test]
+  mos_ratings_per_setting: 200
+  preference_ratings_per_pair: 120
+  assignment_design: null
+  rating_scale: null
+  randomization_protocol: null
+  listening_equipment_control: null
+  participant_demographics: null
+
+reproduction_note: >-
+  Counts alone do not define a reproducible listening study. A thesis study
+  must separately specify stimuli, assignment, randomization, scale anchors,
+  listening conditions, exclusion criteria, consent, and statistical analysis.

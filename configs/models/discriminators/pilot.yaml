@@ -1,0 +1,10 @@
+sampling_rate: 24000
+filters: 8
+hop_lengths: [512]
+n_octaves: [9]
+bins_per_octave: [24]
+dilations: [1, 2, 4]
+harmonic_mixing: pointwise_projection
+mpd:
+  mpd_reshapes: [2, 3]
+  discriminator_channel_mult: 0.125

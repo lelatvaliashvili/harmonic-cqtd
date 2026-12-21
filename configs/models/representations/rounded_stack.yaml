@@ -1,0 +1,9 @@
+name: rounded_harmonic_stack
+type: single_cqt_gather
+ratios: [1, 2, 3, 4, 5, 6, 7, 8]
+alignment: rounded
+preserve_full_frequency_axis: true
+output: complex_channels
+return_validity_mask: true
+notes: HCQT-inspired single-CQT gather; not canonical multi-CQT HCQT.
+

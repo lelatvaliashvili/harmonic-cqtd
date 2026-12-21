@@ -1,0 +1,14 @@
+name: harmonic_cqtd
+implementation: harmonic_codec.discriminators.harmonic_cqtd
+sampling_rate: 24000
+filters: 128
+max_filters: 1024
+filters_scale: 1
+dilations: [1, 2, 4]
+hop_lengths: [512, 256, 256]
+n_octaves: [9, 9, 9]
+bins_per_octave: [24, 36, 48]
+harmonic_mixing: pointwise_projection
+normalize_volume: false
+status: experimental
+

@@ -1,0 +1,8 @@
+name: octave_stack
+type: single_cqt_gather
+ratios: [1, 2, 4, 8]
+alignment: integer_bin
+preserve_full_frequency_axis: true
+output: complex_channels
+return_validity_mask: true
+
