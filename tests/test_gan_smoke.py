@@ -4,12 +4,12 @@ import pytest
 import torch
 from torch import nn
 
-from harmonic_codec.discriminators import (
+from harmonic_cqtd.discriminators import (
     MultiScaleHarmonicCQTD,
     MSSBCQTDConfig,
     MultiScaleSubbandCQTDiscriminator,
 )
-from harmonic_codec.losses import discriminator_lsgan_loss, generator_lsgan_loss
+from harmonic_cqtd.losses import discriminator_lsgan_loss, generator_lsgan_loss
 
 
 @pytest.mark.parametrize("mode", [None, "octave", "rounded", "fractional"])

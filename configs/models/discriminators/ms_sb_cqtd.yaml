@@ -1,5 +1,5 @@
 name: ms_sb_cqtd
-implementation: harmonic_codec.discriminators.ms_sb_cqtd
+implementation: harmonic_cqtd.discriminators.ms_sb_cqtd
 sampling_rate: 24000
 filters: 128
 max_filters: 1024

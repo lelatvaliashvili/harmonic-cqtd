@@ -1,7 +1,7 @@
 import pytest
 import torch
 
-from harmonic_codec.representations.canonical_hcqt import (
+from harmonic_cqtd.representations.canonical_hcqt import (
     BITTNER_RATIOS,
     CanonicalHCQT,
 )

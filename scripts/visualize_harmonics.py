@@ -10,11 +10,11 @@ import numpy as np
 import torch
 from scipy.io.wavfile import write
 
-from harmonic_codec.discriminators import DiscriminatorCQT, MSSBCQTDConfig
-from harmonic_codec.evaluation.harmonic import probes
-from harmonic_codec.evaluation.spectral import objective_metrics
-from harmonic_codec.representations import CanonicalHCQT, build_alignment
-from harmonic_codec.training.logger import RunLogger
+from harmonic_cqtd.discriminators import DiscriminatorCQT, MSSBCQTDConfig
+from harmonic_cqtd.evaluation.harmonic import probes
+from harmonic_cqtd.evaluation.spectral import objective_metrics
+from harmonic_cqtd.representations import CanonicalHCQT, build_alignment
+from harmonic_cqtd.training.logger import RunLogger
 
 
 def profiles(signals):

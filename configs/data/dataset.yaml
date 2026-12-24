@@ -1,0 +1,16 @@
+seed: 1234
+sampling_rate: 22050
+# Matched with segment_samples in configs/training/hifigan_v2.yaml.
+training_samples: 8192
+evaluation_samples: 110250  # Five seconds at 22,050 Hz
+min_rms_dbfs: -50  # Reject quiet mono crops before normalization
+# Approximate hour caps in train, validation, test order. Setting null removes the cap.
+hours:
+  singing: [18, 1, 1]
+  speech: [20, 1, 1]
+  instruments: [5, 0.5, 0.5]
+validation_singers: 2
+test_singers: 2
+validation_tracks: 15
+instrument_stems: [bass, other]
+generalization_stems: [vocals, drums, mixture]

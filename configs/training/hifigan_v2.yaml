@@ -1,0 +1,42 @@
+# HiFi-GAN V2 AdamW settings and mel coefficient, Kong et al.
+# external/hifi-gan/config_v2.json and train.py (lines 57–58, 145)
+shared:
+  learning_rate: 0.0002
+  betas: [0.8, 0.99]
+  weight_decay: 0.01
+  mel_weight: 45.0
+  segment_samples: 8192
+  fixed_training_crop: false
+  # HiFi-GAN V2 uses ExponentialLR after each epoch (upstream train.py:220-221).
+  lr_decay: 0.999
+  # null derives floor(training recordings / batch size), at least one step.
+  steps_per_epoch: null
+  keep_milestones: 3
+
+profiles:
+  cpu_smoke:
+    device: cpu
+    batch_size: 1
+    max_steps: 10
+    logging_interval: 1
+    validation_interval: 5
+    checkpoint_interval: 2
+    milestone_interval: 5
+  cpu_overfit:
+    device: cpu
+    batch_size: 1
+    fixed_training_crop: true
+    max_steps: 500
+    logging_interval: 10
+    validation_interval: 100
+    checkpoint_interval: 100
+    milestone_interval: 200
+  # Provisional until we measure GPU memory and throughput.
+  gpu_train:
+    device: cuda
+    batch_size: 8
+    max_steps: 100000
+    logging_interval: 100
+    validation_interval: 2000
+    checkpoint_interval: 2000
+    milestone_interval: 5000

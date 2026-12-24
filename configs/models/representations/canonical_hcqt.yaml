@@ -1,6 +1,6 @@
 name: canonical_hcqt
 type: multi_cqt
-implementation: harmonic_codec.representations.canonical_hcqt.CanonicalHCQT
+implementation: harmonic_cqtd.representations.canonical_hcqt.CanonicalHCQT
 ratios: [0.5, 1, 2, 3, 4, 5]
 sample_rate: 24000
 fmin: 32.7

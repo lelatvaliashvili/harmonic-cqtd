@@ -5,5 +5,5 @@ alignment: linear_interpolation
 preserve_full_frequency_axis: true
 output: complex_channels
 return_validity_mask: true
-notes: HCQT-inspired single-CQT gather; not canonical multi-CQT HCQT.
+notes: HCQT-inspired single-CQT gather;
 

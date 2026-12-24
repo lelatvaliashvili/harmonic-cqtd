@@ -1,0 +1,6 @@
+root: data/raw
+sampling_rate: 22050
+seed: 1234
+min_seconds: 3
+counts: {train: 1, validation: 1, test: 1} # For Quick local check only. Select one recording per category in each split.
+categories: [speech, singing, instrumental, polyphonic]

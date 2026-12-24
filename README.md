@@ -1,55 +1,52 @@
-# Harmonic CQT discriminator research
+# Harmonic CQT discriminators
 
-This branch contains the shared MS-SB-CQTD baseline, harmonic alignment methods,
-audio data utilities, losses, evaluation tools and tests.
+This project investigates whether harmonic alignment in a CQT discriminator
+improves audio reconstruction with HiFi-GAN V2. Experiments A–E keep the
+generator, multi-period discriminator (MPD) and multi-scale discriminator
+(MSD) architectures fixed and vary the CQT representation.
 
-| Branch | Purpose |
-| --- | --- |
-| `main` | Shared components independent of the generator training loop |
-| `initial-setup` | Reduced BigVGAN V2 CPU pilot, training and checkpoint evaluation |
-| `experiment/hifigan-v2-harmonic-discriminator-bias` | Planned HiFi-GAN V2 experiments on harmonic alignment |
 
-## HiFi-GAN V2 dependency and attribution
+See the [experimental design](EXPERIMENT_DESIGN.md) and [evaluation plan](EVALUATION.md).
 
-After cloning this branch on a workstation or GPU server, initialize the
-official [HiFi-GAN repository](https://github.com/jik876/hifi-gan) at the
-revision recorded by the parent repository.
-
-```bash
-git submodule update --init --recursive
-git submodule status external/hifi-gan
-```
-
-The upstream [model definitions](external/hifi-gan/models.py) and
-[V2 configuration](external/hifi-gan/config_v2.json) belong to the
-[HiFi-GAN project by Kong, Kim and Bae](https://arxiv.org/abs/2010.05646).
-The [MIT license](external/hifi-gan/LICENSE) credits Jungil Kong (2020).
-The submodule provides source code. Training and pretrained weights are separate.
-
-Keep the upstream checkout unchanged. In local integration code, identify
-the upstream classes being called. For any code copied or adapted outside
-`external/`, place a comment immediately above the reused block identifying
-the original author, a commit-specific link to the source file and lines,
-and what was changed. Preserve the upstream copyright and license notice
-with redistributed copies or substantial portions. Cite the paper and
-implementation when reporting experiments.
-
-## Run the shared tests
+## Run a model check
 
 From the repository root in an activated Python environment, run
 
 ```bash
-python -m pip install -e '.[test,pilot,evaluation]'
-python -m pytest -q
+git submodule update --init --recursive
+python -m pip install -e '.[evaluation]'
+python scripts/check_hifigan.py A
 ```
 
-The tests use synthetic inputs and do not require a BigVGAN checkout.
-For audio benchmarks, pass your own CSV to `scripts/benchmark_audio.py --manifest`.
-The example manifest references optional audio files from the BigVGAN checkout.
+The submodule provides the official HiFi-GAN code. The install command includes
+audio and plotting libraries used by the model check.
 
-## Explore the implementation
+[check_hifigan.py](scripts/check_hifigan.py) initializes the generator and all
+three discriminator branches with fresh weights. It creates 8,192 samples of
+random noise, converts them to a mel spectrogram and reconstructs a waveform.
+It checks the output shape, losses and gradient flow back to the generator.
+No dataset or checkpoint is required. The check performs no training updates.
 
-- [CQT discriminator](src/harmonic_codec/discriminators/ms_sb_cqtd.py)
-- [Harmonic discriminator](src/harmonic_codec/discriminators/harmonic_cqtd.py)
-- [Rounded and fractional alignment](src/harmonic_codec/representations/harmonic_stack.py)
-- [Representation configurations](configs/models/representations/)
+A successful run prints `A 22050 Hz (1, 1, 8192)` and one line each for
+`mpd`, `msd` and `spectral`. To check fractional harmonic alignment instead
+of the plain CQT baseline, run
+
+```bash
+python scripts/check_hifigan.py D
+```
+
+## Inference on a new recording
+
+This step requires a trained generator checkpoint. Once one is available,
+replace the example paths with your checkpoint and input WAV file.
+
+```bash
+python scripts/infer.py --checkpoint path/to/generator.pt --input example.wav --output reconstruction.wav
+```
+
+## Attribution
+
+The pinned [HiFi-GAN submodule](https://github.com/jik876/hifi-gan) supplies
+the V2 configuration and model definitions by [Kong, Kim and Bae](https://arxiv.org/abs/2010.05646)
+under the [MIT license](external/hifi-gan/LICENSE). The spectral baseline
+follows [Gu et al., ICASSP 2024](https://arxiv.org/abs/2311.14957).

@@ -1,6 +1,6 @@
 import torch
 
-from harmonic_codec.representations.octave_stack import octave_gather
+from harmonic_cqtd.representations.octave_stack import octave_gather
 
 
 def test_octave_stack_has_power_of_two_channels():

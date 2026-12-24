@@ -1,17 +1,15 @@
 """Check the representation independently and together with the local baseline."""
 
-from pathlib import Path
-
 import pytest
 import torch
-import yaml
 
-from harmonic_codec.discriminators import (
+from harmonic_cqtd.discriminators import (
     MSSBCQTDConfig,
     MultiScaleHarmonicCQTD,
     MultiScaleSubbandCQTDiscriminator,
 )
-from harmonic_codec.representations import build_alignment
+from harmonic_cqtd.representations import build_alignment
+from harmonic_cqtd.training.factory import load_experiment
 
 
 @pytest.mark.parametrize("mode,ratio", [("octave", 2), ("rounded", 3), ("fractional", 3)])
@@ -36,12 +34,11 @@ def test_negative_indices_are_masked(mode):
     assert not aligned[:, 0, :, :, :12].any()
 
 
-@pytest.mark.parametrize("experiment", ["octave_stack", "rounded_stack", "harmonic_stack"])
-def test_initial_equivalence_and_mixer_update(experiment):
-    root = Path(__file__).resolve().parents[1] / "configs" / "experiments"
-    spec = yaml.safe_load((root / f"{experiment}.yaml").read_text())
-    rep = yaml.safe_load((root / spec["representation"]).read_text())
-    cfg = yaml.safe_load((root / spec["discriminator"]).read_text())
+@pytest.mark.parametrize("variant", ["B", "C", "D"])
+def test_initial_equivalence_and_mixer_update(variant):
+    spectral = load_experiment(variant)["spectral"]
+    rep = spectral["representation"]
+    cfg = spectral["architecture"]
     cfg.update(filters=4, max_filters=8, dilations=[1])
     torch.manual_seed(7)
     baseline = MultiScaleSubbandCQTDiscriminator(cfg)

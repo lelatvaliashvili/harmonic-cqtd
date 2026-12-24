@@ -15,10 +15,10 @@ MODES = ("baseline", "octave", "rounded", "fractional")
 
 def worker(a):
     import torch
-    from harmonic_codec.discriminators import (
+    from harmonic_cqtd.discriminators import (
         MSSBCQTDConfig, MultiScaleHarmonicCQTD, MultiScaleSubbandCQTDiscriminator,
     )
-    from harmonic_codec.evaluation.complexity import arithmetic, measure
+    from harmonic_cqtd.evaluation.complexity import arithmetic, measure
 
     torch.set_num_threads(a.threads)
     torch.manual_seed(a.seed)
@@ -66,7 +66,7 @@ def main():
         writer = csv.DictWriter(stream, fieldnames=rows[0])
         writer.writeheader()
         writer.writerows(rows)
-    from harmonic_codec.training.logger import RunLogger
+    from harmonic_cqtd.training.logger import RunLogger
     for row in rows:
         with RunLogger(a.out / row["model"]) as log:
             log.scalars("benchmark", {k: v for k, v in row.items() if k != "model"}, 0)

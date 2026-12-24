@@ -1,6 +1,6 @@
 import torch
 
-from harmonic_codec.representations.harmonic_stack import (
+from harmonic_cqtd.representations.harmonic_stack import (
     fractional_harmonic_gather,
     harmonic_offsets,
 )

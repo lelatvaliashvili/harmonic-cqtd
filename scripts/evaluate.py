@@ -3,9 +3,9 @@ import argparse
 import csv
 from pathlib import Path
 
-from harmonic_codec.evaluation.audio import read
-from harmonic_codec.evaluation.spectral import objective_metrics
-from harmonic_codec.training.logger import RunLogger
+from harmonic_cqtd.evaluation.audio import read
+from harmonic_cqtd.evaluation.spectral import objective_metrics
+from harmonic_cqtd.training.logger import RunLogger
 
 
 def main():
@@ -27,7 +27,7 @@ def main():
             raise ValueError("Sample rates must match")
         scores = objective_metrics(x, y)
         if a.speech:
-            from harmonic_codec.evaluation.perceptual import estoi, utmos
+            from harmonic_cqtd.evaluation.perceptual import estoi, utmos
             scores["estoi"] = estoi(x, y, rate)
             if a.utmos:
                 scores["utmos"] = utmos(y, rate)

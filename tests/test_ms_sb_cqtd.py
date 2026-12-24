@@ -5,7 +5,7 @@ import math
 import pytest
 import torch
 
-from harmonic_codec.discriminators.ms_sb_cqtd import (
+from harmonic_cqtd.discriminators.ms_sb_cqtd import (
     DiscriminatorCQT,
     MSSBCQTDConfig,
     MultiScaleSubbandCQTDiscriminator,

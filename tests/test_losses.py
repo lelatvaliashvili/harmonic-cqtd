@@ -1,7 +1,7 @@
 import pytest
 import torch
 
-from harmonic_codec.losses import (
+from harmonic_cqtd.losses import (
     discriminator_lsgan_loss,
     feature_matching_loss,
     generator_lsgan_loss,

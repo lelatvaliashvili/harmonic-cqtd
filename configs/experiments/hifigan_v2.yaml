@@ -1,0 +1,14 @@
+# Fixed architecture and matched initial weights, trained independently per run.
+seed: 1234
+generator: ../models/vocoders/hifigan_v2.yaml
+waveform_branches: [mpd, msd]
+cqt_architecture: ../models/discriminators/ms_sb_cqtd.yaml
+sampling_rate: 22050
+
+# A is the MS-SB-CQTD baseline.
+variants:
+  A: ../models/representations/plain_cqt.yaml
+  B: ../models/representations/octave_stack.yaml
+  C: ../models/representations/rounded_stack.yaml
+  D: ../models/representations/harmonic_stack.yaml
+  E: ../models/representations/direct_hcqt.yaml

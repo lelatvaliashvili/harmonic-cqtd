@@ -3,7 +3,7 @@ import pytest
 import torch
 
 pytest.importorskip("pystoi")
-from harmonic_codec.evaluation import perceptual
+from harmonic_cqtd.evaluation import perceptual
 
 
 def test_speechmos_interface(monkeypatch):

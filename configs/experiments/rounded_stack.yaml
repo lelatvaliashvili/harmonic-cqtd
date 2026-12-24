@@ -1,8 +1,0 @@
-name: rounded_harmonic_stack_ablation
-data: ../data/default.yaml
-codec: ../models/neural_codecs/encodec_like.yaml
-representation: ../models/representations/rounded_stack.yaml
-discriminator: ../models/discriminators/harmonic_cqtd.yaml
-training: ../training/default.yaml
-hypothesis: Test whether integer-harmonic channels improve structured artifact sensitivity.
-

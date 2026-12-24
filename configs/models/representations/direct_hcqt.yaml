@@ -1,0 +1,4 @@
+# Bittner-style independent filter banks, Each scale inherits its grid from the CQT baseline.
+name: direct_complex_hcqt
+type: direct_hcqt
+ratios: [1, 2, 3, 4, 5, 6, 7, 8]

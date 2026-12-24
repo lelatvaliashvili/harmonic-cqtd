@@ -1,0 +1,4 @@
+name: hifigan_v2
+upstream_config: external/hifi-gan/config_v2.json
+pretrained: false
+overrides: {}

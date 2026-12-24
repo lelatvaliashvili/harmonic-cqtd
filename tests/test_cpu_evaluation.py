@@ -1,9 +1,9 @@
 import pytest
 import torch
 
-from harmonic_codec.evaluation.complexity import conv2d_flops
-from harmonic_codec.evaluation.harmonic import probes
-from harmonic_codec.evaluation.spectral import objective_metrics
+from harmonic_cqtd.evaluation.complexity import conv2d_flops
+from harmonic_cqtd.evaluation.harmonic import probes
+from harmonic_cqtd.evaluation.spectral import objective_metrics
 
 
 def test_signal_controls():
@@ -31,8 +31,8 @@ def test_grouped_convolution_count():
 def test_event_roundtrip(tmp_path):
     pytest.importorskip("tensorboard")
     from tensorboard.backend.event_processing.event_accumulator import EventAccumulator
-    from harmonic_codec.training.logger import RunLogger
-    from harmonic_codec.discriminators import MSSBCQTDConfig, MultiScaleHarmonicCQTD
+    from harmonic_cqtd.training.logger import RunLogger
+    from harmonic_cqtd.discriminators import MSSBCQTDConfig, MultiScaleHarmonicCQTD
 
     model = MultiScaleHarmonicCQTD(
         MSSBCQTDConfig(filters=4, hop_lengths=(128,), n_octaves=(5,), bins_per_octave=(12,)),
@@ -53,14 +53,14 @@ def test_event_roundtrip(tmp_path):
 
 def test_estoi_identity():
     pytest.importorskip("pystoi")
-    from harmonic_codec.evaluation.perceptual import estoi
+    from harmonic_cqtd.evaluation.perceptual import estoi
     x = probes()["noise_20db"].double().numpy()
     assert estoi(x, x, 24000) == pytest.approx(1, abs=1e-5)
 
 
 def test_arithmetic_separates_mixer_and_transform():
-    from harmonic_codec.evaluation.complexity import arithmetic
-    from harmonic_codec.representations.alignment import build_alignment
+    from harmonic_cqtd.evaluation.complexity import arithmetic
+    from harmonic_cqtd.representations.alignment import build_alignment
 
     class TinyScale(torch.nn.Module):
         def __init__(self):
@@ -88,7 +88,7 @@ def test_arithmetic_separates_mixer_and_transform():
 
 
 def test_pair_timing_protocol(monkeypatch):
-    from harmonic_codec.evaluation import complexity
+    from harmonic_cqtd.evaluation import complexity
 
     class Tiny(torch.nn.Module):
         discriminators = ()
